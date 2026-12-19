@@ -8,6 +8,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      window.addEventListener('error', function (e) {
+        var r = document.getElementById('root');
+        if (r && !r.hasChildNodes()) {
+          r.innerHTML = '<div style="padding:20px;color:#f87171;background:#111317;min-height:100vh;font-family:sans-serif"><h3>Error</h3><pre style="white-space:pre-wrap;font-size:12px;color:#e5e7eb">' + (e.message || e.error) + '</pre></div>';
+        }
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = document.getElementById('root');
+        if (r && !r.hasChildNodes()) {
+          r.innerHTML = '<div style="padding:20px;color:#f87171;background:#111317;min-height:100vh;font-family:sans-serif"><h3>Promise Error</h3><pre style="white-space:pre-wrap;font-size:12px;color:#e5e7eb">' + (e.reason && (e.reason.message || e.reason)) + '</pre></div>';
+        }
+      });
+    </script>
     <script type="module" src="/index.tsx"></script>
   </body>
 </html>
