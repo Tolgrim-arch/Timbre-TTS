@@ -1253,7 +1253,7 @@ export const EN_TRANSLATIONS: Record<TranslationKey, string> = {
   'player.exportWav': 'Export WAV file',
   'player.generatingFile': 'Generating file…',
   'player.activeReady': 'Active audio ready to download',
-  'player.noSavedAudio': 'No saved audio yet',
+  'player.noSavedAudio': 'No exportable audio (use Kokoro or local backend; Local OS is preview-only)',
   'player.mixdownDefault': 'Export multitrack mix (WAV)',
   'player.exportFullMix': 'Export full mix (WAV)',
   'player.exportFullScript': 'Export full script (WAV)',
