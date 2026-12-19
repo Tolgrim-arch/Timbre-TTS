@@ -1184,6 +1184,41 @@ export const GenerateVoiceView: React.FC<GenerateVoiceViewProps> = ({
             </div>
           )}
 
+          {/* Clear notice when using browser Local OS (web-speech) voice, which cannot be exported */}
+          {!isSelectedVoiceUnavailable &&
+            activeVoiceResource?.providerId === 'web-speech' && (
+              <div
+                role="status"
+                className="rounded-[6px] border px-3 py-2 flex flex-col gap-1.5 text-[12px]"
+                style={{
+                  backgroundColor: 'var(--vf-bg-primary)',
+                  borderColor: 'var(--vf-border-subtle)',
+                  borderLeft: '2px solid var(--vf-info, #60A5FA)',
+                  color: 'var(--vf-text-secondary)',
+                }}
+              >
+                <span>
+                  {language === 'es'
+                    ? 'Solo vista previa en vivo: el navegador no permite exportar voces Local SO. Para exportar WAV/MP3, usa Kokoro.'
+                    : 'Live preview only: browsers cannot export Local OS voices. To export WAV/MP3, use Kokoro.'}
+                </span>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      gameAudio.playCrispClick();
+                      onOpenEnginePreferences();
+                    }}
+                    className="text-[12px] font-medium text-[var(--vf-text-primary)] hover:text-[var(--vf-accent)] underline underline-offset-2 cursor-pointer"
+                  >
+                    {language === 'es'
+                      ? 'Instalar / configurar Kokoro'
+                      : 'Install / configure Kokoro'}
+                  </button>
+                </div>
+              </div>
+            )}
+
           {/* Spacious contextual Voice Selector Panel */}
           <VoiceSelectorPanel
             open={showVoicePicker}
