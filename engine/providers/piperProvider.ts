@@ -293,13 +293,18 @@ export class PiperTTSProvider implements TTSProvider {
     };
   }
 
-  onStatusChange(
-    listener: (detail: TTSProviderStatusDetail) => void,
-  ): () => void {
+  subscribe(listener: (detail: TTSProviderStatusDetail) => void): () => void {
     this.statusListeners.add(listener);
+    listener(this.getStatusDetail());
     return () => {
       this.statusListeners.delete(listener);
     };
+  }
+
+  onStatusChange(
+    listener: (detail: TTSProviderStatusDetail) => void,
+  ): () => void {
+    return this.subscribe(listener);
   }
 
   onProgress(listener: (progress: TTSInitProgress) => void): () => void {
