@@ -1,42 +1,42 @@
 # Timbre-TTS
 
-Estudio de síntesis de voz TTS, diseño vocal, edición multipista y exportación de audio en el navegador.
+Browser-based TTS voice synthesis studio, voice designer, multitrack editor, and audio export suite.
 
-**Demo en vivo:** https://tolgrim-arch.github.io/Timbre-TTS/
+**Live demo:** https://tolgrim-arch.github.io/Timbre-TTS/
 
-## Características principales
+## Key Features
 
-- **Síntesis de voz (TTS) modular:** Soporte para múltiples proveedores (`engine/`), incluyendo Web Speech API, Kokoro y backend local compatible.
-- **Diseño vocal (`components/voiceDesigner/`):** Cadena de señal con ecualizador, dinámica, saturación y controles rotativos de precisión.
-- **Editor de onda y multipista (`components/waveform/`, `components/multitrack/`):** Edición de clips, detección de actividad de voz (VAD), picos de forma de onda y mezcla en tiempo real (`components/mixer/`).
-- **Guiones y lotes (`script/`):** Editor de guiones, diccionario de pronunciación, importadores y generación por lotes.
-- **Exportación profesional (`audio/core/export/`):** Exportación en WAV, MP3, FLAC, OGG/Opus, AAC/M4A, paquetes ZIP y exportación para Ren'Py, con normalización de sonoridad BS.1770.
-- **Gestión de proyectos y presets (`storage/`, `presets/`, `library/`):** Biblioteca de voces, historial de comandos, recuperación de sesión y atajos de teclado configurables.
-- **Internacionalización (`i18n/`):** Interfaz preparada para múltiples idiomas.
+- **Modular TTS synthesis (`engine/`):** Supports multiple providers, including Web Speech API, Kokoro, and a compatible local backend.
+- **Voice Designer (`components/voiceDesigner/`):** Signal chain rack with EQ, dynamics, saturation, and precision rotary controls.
+- **Waveform & multitrack editor (`components/waveform/`, `components/multitrack/`):** Clip editing, voice activity detection (VAD), waveform peak pyramids, and real-time mixing (`components/mixer/`).
+- **Scripts & batch generation (`script/`):** Script editor, pronunciation dictionary, script importers, and batch synthesis.
+- **Pro audio export (`audio/core/export/`):** Export to WAV, MP3, FLAC, OGG/Opus, AAC/M4A, ZIP archives, and Ren'Py format, with BS.1770 loudness normalization.
+- **Projects & presets (`storage/`, `presets/`, `library/`):** Voice library, command history, session recovery, and customizable keyboard shortcuts.
+- **Internationalization (`i18n/`):** Multi-language UI support.
 
-## Estructura del proyecto
+## Project Structure
 
-- `audio/core/` — Motor DSP, efectos, análisis, normalización BS.1770, multipista y codificadores de exportación.
-- `components/` — Vistas y paneles de la interfaz (estudio, diseñador vocal, mezclador, multipista, preferencias, exportación).
-- `engine/` — Registro de proveedores TTS y clientes de backend.
-- `script/` — Utilidades de texto, diccionario de pronunciación y generación por lotes.
-- `storage/` / `presets/` / `library/` — Esquemas, migraciones y persistencia local.
-- `tests/` — Pruebas unitarias con `node:test`.
+- `audio/core/` — DSP engine, effects chain, analysis, BS.1770 loudness normalization, multitrack engine, and export encoders.
+- `components/` — Studio UI views and panels (voice designer, mixer, multitrack, waveform editor, preferences, export).
+- `engine/` — TTS provider registry and backend clients.
+- `script/` — Text utilities, pronunciation dictionary, and batch generation.
+- `storage/` / `presets/` / `library/` — Schemas, migrations, and local persistence.
+- `tests/` — Unit tests using `node:test`.
 
-## Desarrollo local
+## Local Development
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para compilar la versión de producción:
+To build for production:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Despliegue
+## Deployment
 
-El proyecto se despliega automáticamente en **GitHub Pages** mediante GitHub Actions (`.github/workflows/deploy.yml`) en cada push a la rama `main`.
+This project is automatically built and deployed to **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`.
