@@ -2,6 +2,7 @@ import { loadStudioPreferences } from '../storage/preferencesStorage';
 import { DevelopmentAudioProvider } from './providers/developmentAudioProvider';
 import { KokoroTTSProvider } from './providers/kokoroProvider';
 import { LocalBackendProvider } from './providers/localBackendProvider';
+import { PiperTTSProvider } from './providers/piperProvider';
 import { WebSpeechTTSProvider } from './providers/webSpeechProvider';
 import { TTSProviderRegistry } from './ttsRegistry';
 
@@ -67,10 +68,13 @@ export const kokoroProvider = new KokoroTTSProvider(undefined, {
       : initialPrefs.preferWebWorker,
 });
 
+export const piperProvider = new PiperTTSProvider();
+
 ttsRegistry.registerProvider(developmentAudioProvider);
 ttsRegistry.registerProvider(webSpeechProvider);
 ttsRegistry.registerProvider(localBackendProvider);
 ttsRegistry.registerProvider(kokoroProvider);
+ttsRegistry.registerProvider(piperProvider);
 
 // Restore any additional custom provider configs persisted in StudioPreferences (zero auto-downloads)
 for (const provider of ttsRegistry.listProviders()) {
