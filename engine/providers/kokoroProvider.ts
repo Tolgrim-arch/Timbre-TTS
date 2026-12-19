@@ -842,7 +842,10 @@ export class KokoroTTSProvider implements TTSProvider {
 
   getVoices(): TTSVoice[] {
     if (this.snapshot.voices.length > 0) {
-      return this.snapshot.voices.map(mapKokoroVoiceToTTSVoice);
+      const mapped = this.snapshot.voices.map(mapKokoroVoiceToTTSVoice);
+      const existingIds = new Set(mapped.map((v) => v.id));
+      const missingSeeds = KOKORO_SEED_VOICES.filter((v) => !existingIds.has(v.id));
+      return [...missingSeeds, ...mapped];
     }
     return KOKORO_SEED_VOICES;
   }
