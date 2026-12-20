@@ -224,15 +224,17 @@ async function decodeWavBlobToAudioBuffer(
 export class PiperTTSProvider implements TTSProvider {
   readonly id = 'piper';
   readonly name = 'Piper TTS (Navegador · ONNX)';
-  readonly kind: TTSProviderKind = 'local';
+  readonly kind: TTSProviderKind = 'local_neural';
   readonly description =
     'Motor neuronal ligero en el navegador (ONNX/WASM) con voces claras en español e inglés, ideal para YouTube y exportación directa a WAV/MP3.';
   readonly version = PIPER_ADAPTER_VERSION;
   readonly license = PIPER_LICENSE;
+  readonly sampleRate = 22050;
+  readonly supportedLanguages = ['es-MX', 'es-ES', 'en-US', 'en-GB'];
+  readonly supportedParameters: TTSParameterSpec[] = [];
 
   readonly capabilities: TTSProviderCapabilities = {
     supportsStreaming: false,
-    supportsWordTimestamps: false,
     supportsCancellation: false,
     supportsVoiceCloning: false,
     supportsCustomVoices: false,
@@ -245,8 +247,8 @@ export class PiperTTSProvider implements TTSProvider {
     isExternalServer: false,
   };
 
-  private status: TTSProviderStatus = 'not_installed';
-  private lifecycleState: TTSProviderLifecycleState = 'not_installed';
+  private status: TTSProviderStatus = 'uninitialized';
+  private lifecycleState: TTSProviderLifecycleState = 'uninitialized';
   private lastError: string | null = null;
   private statusListeners = new Set<(detail: TTSProviderStatusDetail) => void>();
   private progressListeners = new Set<(progress: TTSInitProgress) => void>();
@@ -272,6 +274,48 @@ export class PiperTTSProvider implements TTSProvider {
   getStatus(): TTSProviderStatus {
     return this.status;
   }
+
+  getEngineState(): EngineAvailabilityState {
+    if (this.status === 'ready') return 'available';
+    if (this.status === 'initializing') return 'downloading';
+    if (this.status === 'error') return 'error';
+    return 'not_installed';
+  }
+
+  getLifecycleState(): TTSProviderLifecycleState {
+    return this.lifecycleState;
+  }
+
+  getModels(): TTSModelDescriptor[] {
+    return PIPER_CURATED_VOICES.map((v) => ({
+      id: v.id,
+      providerId: this.id,
+      name: v.name,
+      language: v.language,
+      installed: this.storedVoices.has(v.id),
+      loaded: this.storedVoices.has(v.id),
+      languages: [v.language],
+      sizeBytes: 0,
+      license: PIPER_LICENSE,
+      isLocal: true,
+    }));
+  }
+
+  getSupportedLanguages(): string[] {
+    return this.supportedLanguages;
+  }
+
+  getConfigSchema() {
+    return [];
+  }
+
+  getConfig(): Record<string, unknown> {
+    return {};
+  }
+
+  updateConfig(): void {}
+
+  cancel(): void {}
 
   getStatusDetail(): TTSProviderStatusDetail {
     return {
