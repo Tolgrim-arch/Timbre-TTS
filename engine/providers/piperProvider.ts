@@ -276,10 +276,9 @@ export class PiperTTSProvider implements TTSProvider {
   }
 
   getEngineState(): EngineAvailabilityState {
-    if (this.status === 'ready') return 'available';
     if (this.status === 'initializing') return 'downloading';
     if (this.status === 'error') return 'error';
-    return 'not_installed';
+    return 'available';
   }
 
   getLifecycleState(): TTSProviderLifecycleState {
