@@ -412,6 +412,10 @@ export class PiperTTSProvider implements TTSProvider {
     }));
   }
 
+  getVoices(): TTSVoice[] {
+    return PIPER_CURATED_VOICES;
+  }
+
   async listVoices(): Promise<TTSVoice[]> {
     return PIPER_CURATED_VOICES;
   }
